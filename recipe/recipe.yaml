@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: ag-ui-protocol
+  version: "1.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/a/ag-ui-protocol/ag_ui_protocol-${{ version }}.tar.gz
+  sha256: cfebecef2e7bc942cc8a52d908a4ea86a98f631d2ffdc6ec5812bb843eac74fb
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - uv-build >=0.8.0,<0.9
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - pydantic >=2.11.2
+
+tests:
+  - python:
+      imports:
+        - ag_ui.core
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications."
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/ag-ui-protocol/ag-ui
+
+extra:
+  recipe-maintainers:
+    - rxm7706
