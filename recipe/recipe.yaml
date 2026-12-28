@@ -3,7 +3,7 @@ schema_version: 1
 
 context:
   name: ag-ui-protocol
-  version: "1.0.0"
+  version: "1.0.1"
 
 package:
   name: ${{ name|lower }}
@@ -11,10 +11,10 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/a/ag-ui-protocol/ag_ui_protocol-${{ version }}.tar.gz
-  sha256: cfebecef2e7bc942cc8a52d908a4ea86a98f631d2ffdc6ec5812bb843eac74fb
+  sha256: 87ec16b102e5e1e00d5c995c6bf4d2e6b4a48ddddab1e279f9d45f2759b99912
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
